@@ -38,7 +38,8 @@
     "addFromPhotos": "Legg til fra bilder",
     "createOptions": "Opprettingsvalg",
     "newBinPrefix": "Ny",
-    "createBinPrefix": "Opprett"
+    "createBinPrefix": "Opprett",
+    "newLooseItem": "Ny løs gjenstand"
   },
   "install": {
     "prompt": "Installer {{appName}}",

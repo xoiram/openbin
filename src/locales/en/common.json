@@ -38,7 +38,8 @@
     "addFromPhotos": "Add from photos",
     "createOptions": "Create options",
     "newBinPrefix": "New",
-    "createBinPrefix": "Create"
+    "createBinPrefix": "Create",
+    "newLooseItem": "New loose item"
   },
   "install": {
     "prompt": "Install {{appName}}",

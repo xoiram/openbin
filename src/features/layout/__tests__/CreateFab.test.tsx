@@ -300,6 +300,19 @@ describe('CreateFab navigation', () => {
     expect(screen.getByTestId('pathname').textContent).toBe('/capture');
   });
 
+  it('"New loose item" is offered on /locations and opens the add-item dialog', () => {
+    render(<NavHarness start="/locations" />);
+    fireEvent.click(screen.getByRole('button', { name: /create bin/i }));
+    fireEvent.click(screen.getByRole('menuitem', { name: /new loose item/i }));
+    expect(screen.getByTestId('pathname').textContent).toBe('/items');
+  });
+
+  it('does not offer "New loose item" on other pages', () => {
+    render(<NavHarness start="/items" />);
+    fireEvent.click(screen.getByRole('button', { name: /create bin/i }));
+    expect(screen.queryByRole('menuitem', { name: /new loose item/i })).not.toBeInTheDocument();
+  });
+
   it('closes the speed dial when route changes (no longer renders pills)', () => {
     render(<NavHarness start="/items" />);
     fireEvent.click(screen.getByRole('button', { name: /create bin/i }));
