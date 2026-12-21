@@ -146,6 +146,11 @@
     "move": {
       "description": "Choose where to put the items: in a {{bin}}, in an {{area}}, or unassigned.",
       "noneHint": "The items will be in no {{bin}} and no {{area}}."
+    },
+    "section": {
+      "title": "Loose items",
+      "manage": "Manage",
+      "hint": "Items placed directly in this {{area}}, not in a {{bin}}."
     }
   }
 }

@@ -146,6 +146,11 @@
     "move": {
       "description": "Velg hvor gjenstandene skal: i {{bin}}, i {{area}}, eller ikke tildelt.",
       "noneHint": "Gjenstandene havner uten {{bin}} og uten {{area}}."
+    },
+    "section": {
+      "title": "Løse gjenstander",
+      "manage": "Administrer",
+      "hint": "Gjenstander plassert direkte i {{area}}, ikke i en {{bin}}."
     }
   }
 }
