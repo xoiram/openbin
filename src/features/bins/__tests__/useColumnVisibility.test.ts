@@ -25,6 +25,7 @@ describe('default state', () => {
       icon: true,
       area: true,
       items: true,
+      looseItems: true,
       tags: true,
       updated: true,
       created: false,
@@ -53,7 +54,7 @@ describe('default state', () => {
 describe('localStorage hydration', () => {
   it('reads persisted state from localStorage', () => {
     const stored: Record<FieldKey, boolean> = {
-      icon: false, area: false, items: false, tags: false,
+      icon: false, area: false, items: false, looseItems: false, tags: false,
       updated: false, created: true, notes: true, createdBy: true, customFields: false,
     };
     localStorage.setItem(KEY, JSON.stringify(stored));
@@ -139,20 +140,20 @@ describe('toggleField', () => {
 // applicableFields per view mode
 // ---------------------------------------------------------------------------
 describe('applicableFields per view mode', () => {
-  it('grid returns 6 fields', () => {
+  it('grid returns 7 fields', () => {
     const { result } = renderHook(() => useColumnVisibility('grid'));
-    expect(result.current.applicableFields).toEqual(['icon', 'area', 'items', 'tags', 'notes', 'customFields']);
+    expect(result.current.applicableFields).toEqual(['icon', 'area', 'items', 'looseItems', 'tags', 'notes', 'customFields']);
   });
 
-  it('compact returns 2 fields', () => {
+  it('compact returns 3 fields', () => {
     const { result } = renderHook(() => useColumnVisibility('compact'));
-    expect(result.current.applicableFields).toEqual(['icon', 'area']);
+    expect(result.current.applicableFields).toEqual(['icon', 'area', 'looseItems']);
   });
 
-  it('table returns 8 static fields (no customFields)', () => {
+  it('table returns 9 static fields (no customFields)', () => {
     const { result } = renderHook(() => useColumnVisibility('table'));
-    expect(result.current.applicableFields).toEqual(['icon', 'area', 'items', 'tags', 'updated', 'created', 'notes', 'createdBy']);
-    expect(result.current.applicableFields).toHaveLength(8);
+    expect(result.current.applicableFields).toEqual(['icon', 'area', 'items', 'looseItems', 'tags', 'updated', 'created', 'notes', 'createdBy']);
+    expect(result.current.applicableFields).toHaveLength(9);
   });
 });
 
@@ -311,8 +312,8 @@ describe('grid/compact isolation from custom fields param', () => {
 // Exports
 // ---------------------------------------------------------------------------
 describe('exports', () => {
-  it('ALL_FIELDS has 9 entries', () => {
-    expect(ALL_FIELDS).toHaveLength(9);
+  it('ALL_FIELDS has 10 entries', () => {
+    expect(ALL_FIELDS).toHaveLength(10);
   });
 
   it('FIELD_LABELS maps every field in ALL_FIELDS', () => {
@@ -321,5 +322,15 @@ describe('exports', () => {
       expect(typeof FIELD_LABELS[field]).toBe('string');
       expect(FIELD_LABELS[field].length).toBeGreaterThan(0);
     }
+  });
+});
+
+describe('looseItems field', () => {
+  it.each(['grid', 'compact', 'table'] as const)('is visible by default and togglable in %s view', (mode) => {
+    const { result } = renderHook(() => useColumnVisibility(mode));
+    expect(result.current.applicableFields).toContain('looseItems');
+    expect(result.current.isVisible('looseItems')).toBe(true);
+    act(() => result.current.toggleField('looseItems'));
+    expect(result.current.isVisible('looseItems')).toBe(false);
   });
 });

@@ -302,6 +302,7 @@
     "customFields": "Custom Fields",
     "icon": "Icon",
     "items": "Items",
+    "looseItems": "Loose items",
     "notes": "Notes",
     "tags": "Tags",
     "updated": "Updated"

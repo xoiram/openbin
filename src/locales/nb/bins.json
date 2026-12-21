@@ -302,6 +302,7 @@
     "customFields": "Egendefinerte felt",
     "icon": "Ikon",
     "items": "Gjenstander",
+    "looseItems": "Løse gjenstander",
     "notes": "Notater",
     "tags": "Stikkord",
     "updated": "Oppdatert"

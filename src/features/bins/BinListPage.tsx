@@ -19,6 +19,7 @@ import { useToast } from '@/components/ui/toast';
 import { Tooltip } from '@/components/ui/tooltip';
 import { setCommandSelectedBinIds } from '@/features/ai/commandSelectedBins';
 import { useAreaList } from '@/features/areas/useAreas';
+import { LooseItemsSection } from '@/features/items/LooseItemsSection';
 import { useScanDialog } from '@/features/qrcode/ScanDialogContext';
 import { useTagStyle } from '@/features/tags/useTagStyle';
 import { TourLauncher } from '@/features/tour/TourLauncher';
@@ -107,6 +108,15 @@ export function BinListPage() {
     for (const f of customFields) map[`cf_${f.id}`] = f.name;
     return map;
   }, [customFields]);
+  // Loose items have no tags, notes or box contents, so only offer them while those filters are off.
+  const showLooseItems =
+    isVisible('looseItems') &&
+    filters.areas.length === 1 &&
+    filters.tags.length === 0 &&
+    !filters.hasItems &&
+    !filters.hasNotes &&
+    !filters.needsOrganizing &&
+    !filters.unusedSince;
   const hasBadges = activeCount > 0 || !!filters.needsOrganizing;
 
   const bulk = useBulkDialogs();
@@ -372,6 +382,7 @@ export function BinListPage() {
             </div>
           )}
           </Crossfade>
+          {showLooseItems && <LooseItemsSection areaId={filters.areas[0]} search={debouncedSearch} />}
         </>
       )}
 
