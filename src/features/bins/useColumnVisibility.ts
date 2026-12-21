@@ -3,19 +3,20 @@ import { STORAGE_KEYS } from '@/lib/storageKeys';
 import type { CustomField } from '@/types';
 import type { ViewMode } from './useViewMode';
 
-export type FieldKey = 'icon' | 'area' | 'items' | 'tags' | 'updated' | 'created' | 'notes' | 'createdBy' | 'customFields';
+export type FieldKey = 'icon' | 'area' | 'items' | 'looseItems' | 'tags' | 'updated' | 'created' | 'notes' | 'createdBy' | 'customFields';
 
 /** Static fields applicable per view mode (customFields only for grid/compact) */
 const FIELD_APPLICABILITY: Record<ViewMode, Set<FieldKey>> = {
-  grid: new Set(['icon', 'area', 'items', 'tags', 'notes', 'customFields']),
-  compact: new Set(['icon', 'area']),
-  table: new Set(['icon', 'area', 'items', 'tags', 'updated', 'created', 'notes', 'createdBy']),
+  grid: new Set(['icon', 'area', 'items', 'looseItems', 'tags', 'notes', 'customFields']),
+  compact: new Set(['icon', 'area', 'looseItems']),
+  table: new Set(['icon', 'area', 'items', 'looseItems', 'tags', 'updated', 'created', 'notes', 'createdBy']),
 };
 
 const DEFAULT_VISIBILITY: Record<FieldKey, boolean> = {
   icon: true,
   area: true,
   items: true,
+  looseItems: true,
   tags: true,
   updated: true,
   created: false,
@@ -29,6 +30,7 @@ export const FIELD_LABELS: Record<FieldKey, string> = {
   icon: 'Icon',
   area: 'Area',
   items: 'Items',
+  looseItems: 'Loose items',
   tags: 'Tags',
   updated: 'Updated',
   created: 'Created',
@@ -37,10 +39,10 @@ export const FIELD_LABELS: Record<FieldKey, string> = {
   customFields: 'Custom Fields',
 };
 
-export const ALL_FIELDS: FieldKey[] = ['icon', 'area', 'items', 'tags', 'updated', 'created', 'notes', 'createdBy', 'customFields'];
+export const ALL_FIELDS: FieldKey[] = ['icon', 'area', 'items', 'looseItems', 'tags', 'updated', 'created', 'notes', 'createdBy', 'customFields'];
 
 /** Static fields for table view (no customFields — those are dynamic cf_ keys) */
-const TABLE_STATIC_FIELDS: FieldKey[] = ['icon', 'area', 'items', 'tags', 'updated', 'created', 'notes', 'createdBy'];
+const TABLE_STATIC_FIELDS: FieldKey[] = ['icon', 'area', 'items', 'looseItems', 'tags', 'updated', 'created', 'notes', 'createdBy'];
 
 function readStored(): Record<string, boolean> {
   try {

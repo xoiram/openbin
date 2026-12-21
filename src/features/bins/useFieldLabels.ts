@@ -12,6 +12,7 @@ export function useFieldLabels(): Record<FieldKey, string> {
       icon: t('fields.icon', { defaultValue: 'Icon' }),
       area: t('fields.area', { defaultValue: '{{Area}}', Area: term.Area }),
       items: t('fields.items', { defaultValue: 'Items' }),
+      looseItems: t('fields.looseItems', { defaultValue: 'Loose items' }),
       tags: t('fields.tags', { defaultValue: 'Tags' }),
       updated: t('fields.updated', { defaultValue: 'Updated' }),
       created: t('fields.created', { defaultValue: 'Created' }),

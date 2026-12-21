@@ -110,6 +110,7 @@ export function BinListPage() {
   }, [customFields]);
   // Loose items have no tags, notes or box contents, so only offer them while those filters are off.
   const showLooseItems =
+    isVisible('looseItems') &&
     filters.areas.length === 1 &&
     filters.tags.length === 0 &&
     !filters.hasItems &&
