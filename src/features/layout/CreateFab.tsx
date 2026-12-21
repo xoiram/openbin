@@ -1,5 +1,5 @@
 import '@/components/ui/animations.css';
-import { Camera, type LucideIcon, Plus } from 'lucide-react';
+import { Camera, type LucideIcon, PackagePlus, Plus } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -92,6 +92,17 @@ export function CreateFab() {
       onSelect: () => guardedNavigate(() => navigate('/bins', { state: { create: true } })),
     },
   ];
+
+  // Loose items belong to a location's areas, so only offer this on the locations page.
+  if (pathname === '/locations') {
+    pills.push({
+      key: 'new-loose-item',
+      icon: PackagePlus,
+      label: t('createFab.newLooseItem', { defaultValue: 'New loose item' }),
+      animClass: 'pill-rise-fast',
+      onSelect: () => guardedNavigate(() => navigate('/items?add=1')),
+    });
+  }
 
   return (
     <>
