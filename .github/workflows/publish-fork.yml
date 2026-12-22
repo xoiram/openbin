@@ -31,6 +31,8 @@ jobs:
   docker-build:
     if: github.repository != 'akifbayram/openbin'
     runs-on: ubuntu-latest
+    # A healthy build takes ~10 minutes; fail fast instead of hanging for the 6h default.
+    timeout-minutes: 45
     permissions:
       contents: read
       packages: write
@@ -69,7 +71,8 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: .
-          platforms: linux/amd64,linux/arm64
+          # arm64 is skipped for now: its QEMU-emulated `npm ci` crashed and hung the build for 6h.
+          platforms: linux/amd64
           push: true
           tags: ghcr.io/${{ env.OWNER_LC }}/openbin:${{ steps.params.outputs.tag }}
           build-args: |
