@@ -1,8 +1,5 @@
 # ── Stage 1: Build frontend ──────────────────
-# Always runs on the build host's native platform: the output (dist/) is plain
-# static files, so emulating arm64 here only costs time. Under QEMU, `npm ci`
-# crashed with "Illegal instruction" and then hung until the CI timeout.
-FROM --platform=$BUILDPLATFORM node:24-alpine AS frontend-builder
+FROM node:24-alpine AS frontend-builder
 ARG BUILD_EDITION=selfhosted
 ARG BUILD_VERSION
 WORKDIR /app
